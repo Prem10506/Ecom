@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AuraWear - Admin Panel</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./src/style.css">
+    <style>
+      .admin-container {
+        max-width: 1200px;
+        margin: 100px auto 40px;
+        padding: 0 5%;
+      }
+      .admin-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 40px;
+      }
+      .admin-grid {
+        display: grid;
+        grid-template-columns: 350px 1fr;
+        gap: 40px;
+      }
+      .admin-card {
+        background: var(--color-bg-alt, #f8f8f8);
+        padding: 30px;
+        border-radius: 8px;
+      }
+      .admin-card h2 {
+        margin-bottom: 20px;
+        font-family: var(--font-secondary);
+      }
+      .admin-form .form-group {
+        margin-bottom: 20px;
+      }
+      .admin-form label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 500;
+      }
+      .admin-form input, .admin-form select {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        font-family: inherit;
+      }
+      .admin-product-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 20px;
+      }
+      .admin-product-item {
+        background: #fff;
+        border: 1px solid #eee;
+        padding: 15px;
+        border-radius: 8px;
+        text-align: center;
+      }
+      .admin-product-item img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+        border-radius: 4px;
+        margin-bottom: 10px;
+      }
+      .delete-btn {
+        background: #ff4d4f;
+        color: white;
+        border: none;
+        padding: 8px 16px;
+        border-radius: 4px;
+        cursor: pointer;
+        margin-top: 10px;
+        width: 100%;
+      }
+      .delete-btn:hover {
+        background: #d9363e;
+      }
+      .edit-btn {
+        background: #10a37f;
+        color: white;
+        border: none;
+        padding: 8px 16px;
+        border-radius: 4px;
+        cursor: pointer;
+        margin-top: 10px;
+        width: 100%;
+      }
+      .edit-btn:hover {
+        background: #0d8a6b;
+      }
+      @media (max-width: 768px) {
+        .admin-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navbar -->
+    <header class="navbar scrolled">
+      <div class="logo">AuraWear. Admin</div>
+      <nav class="nav-links">
+        <a href="/">Back to Store</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="admin-user-btn" class="nav-text-btn">Login</button>
+      </div>
+    </header>
+
+    <div class="admin-container">
+      <div class="admin-header">
+        <h1>Dashboard</h1>
+      </div>
+
+      <div class="admin-grid" id="admin-content" style="display: none;">
+        <!-- Add Product Form -->
+        <div class="admin-card">
+          <h2>Add New Product</h2>
+          <form id="add-product-form" class="admin-form">
+            <div class="form-group">
+              <label for="p-name">Product Name</label>
+              <input type="text" id="p-name" required placeholder="e.g. Silk Shirt">
+            </div>
+            <div class="form-group">
+              <label for="p-price">Price (₹)</label>
+              <input type="number" step="0.01" id="p-price" required placeholder="150.00">
+            </div>
+            <div class="form-group">
+              <label for="p-category">Category</label>
+              <select id="p-category" required>
+                <option value="men">Men</option>
+                <option value="women">Women</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Product Image</label>
+              <div style="display: flex; gap: 15px; margin-bottom: 10px;">
+                <label style="font-weight: normal; cursor: pointer;">
+                  <input type="radio" name="image_type" value="url" checked> Use Image URL
+                </label>
+                <label style="font-weight: normal; cursor: pointer;">
+                  <input type="radio" name="image_type" value="file"> Upload Image
+                </label>
+              </div>
+              <input type="url" id="p-image-url" required placeholder="https://images.unsplash.com/...">
+              <input type="file" id="p-image-file" accept="image/*" style="display: none;">
+            </div>
+            <button type="submit" class="btn-primary" id="add-submit-btn" style="width: 100%">Add Product</button>
+            <p id="form-msg" style="margin-top: 10px; font-size: 0.9rem;"></p>
+          </form>
+        </div>
+
+        <!-- Existing Products -->
+        <div class="admin-card" style="background: transparent; padding: 0;">
+          <h2 style="margin-left: 5px;">Existing Products</h2>
+          <div id="admin-products" class="admin-product-list">
+            <!-- Loaded dynamically -->
+          </div>
+        </div>
+      </div>
+
+      <div id="login-prompt" style="text-align: center; margin-top: 50px;">
+        <h2>Please log in to view the admin dashboard.</h2>
+      </div>
+    </div>
+
+    <!-- Auth Modal (Reused) -->
+    <div id="auth-modal" class="auth-modal">
+      <div class="auth-content">
+        <button id="close-auth" class="icon-btn close-btn">&times;</button>
+        <h2 id="auth-title">Admin Login</h2>
+        <form id="auth-form" class="auth-form">
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" required placeholder="admin@email.com">
+          </div>
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" required placeholder="••••••••">
+          </div>
+          <p id="auth-error" class="auth-error"></p>
+          <button type="submit" id="auth-submit-btn" class="btn-primary auth-submit">Sign In</button>
+        </form>
+      </div>
+    </div>
+    <div id="auth-overlay" class="cart-overlay"></div>
+
+    <script type="module" src="/src/admin.js"></script>
+  </body>
+</html>

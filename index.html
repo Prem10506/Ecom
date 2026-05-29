@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AuraWear - Luxury Clothing</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./src/style.css">
+  </head>
+  <body>
+    <!-- Navbar -->
+    <header class="navbar">
+      <div class="logo">AuraWear.</div>
+      <nav class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#collection">Collection</a>
+        <a href="#about">About</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="user-btn" class="nav-text-btn" aria-label="User Account">
+          Login / Register
+        </button>
+        <button id="cart-btn" class="icon-btn" aria-label="Open cart">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span id="cart-count" class="badge">0</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Cart Drawer -->
+    <div id="cart-drawer" class="cart-drawer">
+      <div class="cart-header">
+        <h2>Your Cart</h2>
+        <button id="close-cart" class="icon-btn">&times;</button>
+      </div>
+      <div id="cart-items" class="cart-items">
+        <!-- Cart items dynamically injected here -->
+      </div>
+      <div class="cart-footer">
+        <div class="cart-total">
+          <span>Total:</span>
+          <span id="cart-total-price">₹0.00</span>
+        </div>
+        <button class="btn-primary checkout-btn">Checkout</button>
+      </div>
+    </div>
+    <div id="cart-overlay" class="cart-overlay"></div>
+
+    <!-- Auth Modal -->
+    <div id="auth-modal" class="auth-modal">
+      <div class="auth-content">
+        <button id="close-auth" class="icon-btn close-btn">&times;</button>
+        <h2 id="auth-title">Welcome Back</h2>
+        <p id="auth-subtitle">Sign in to continue to checkout.</p>
+        
+        <form id="auth-form" class="auth-form">
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" required placeholder="your@email.com">
+          </div>
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" required placeholder="••••••••">
+          </div>
+          <p id="auth-error" class="auth-error"></p>
+          <button type="submit" id="auth-submit-btn" class="btn-primary auth-submit">Sign In</button>
+        </form>
+        
+        <div class="auth-toggle">
+          <span id="auth-toggle-text">Don't have an account?</span>
+          <button id="auth-toggle-btn" type="button" class="toggle-link">Register</button>
+        </div>
+      </div>
+    </div>
+    <div id="auth-overlay" class="cart-overlay"></div>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+      <div class="hero-content">
+        <h1 class="hero-title">Elevate Your Presence.</h1>
+        <p class="hero-subtitle">Discover the new luxury collection designed for the modern minimalist.</p>
+        <button class="btn-primary" onclick="document.getElementById('collection').scrollIntoView({behavior: 'smooth'})">Explore Collection</button>
+      </div>
+    </section>
+
+    <!-- Collection Section -->
+    <section id="collection" class="collection">
+      <div class="section-header">
+        <h2>The Essentials</h2>
+        <p>Curated pieces that define effortless elegance.</p>
+        <div class="category-filters">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="men">Men</button>
+          <button class="filter-btn" data-filter="women">Women</button>
+        </div>
+      </div>
+      <div id="product-grid" class="product-grid">
+        <!-- Products dynamically injected here -->
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+      <div class="about-content">
+        <h2 class="section-title">The AuraWear Story</h2>
+        <p class="about-text">
+          Born from a desire to redefine modern luxury, AuraWear strips away the excess to focus on what truly matters: exceptional materials, masterful tailoring, and timeless silhouettes. Every piece in our collection is thoughtfully designed to transcend seasonal trends, offering a wardrobe foundation that is both effortless and enduring.
+        </p>
+        <div class="about-features">
+          <div class="feature">
+            <h3>Ethical Craftsmanship</h3>
+            <p>We partner directly with family-owned ateliers in Italy and Portugal, ensuring every garment is created with integrity and fair labor practices.</p>
+          </div>
+          <div class="feature">
+            <h3>Sustainable Materials</h3>
+            <p>From organic Egyptian cotton to cruelty-free Mongolian cashmere, we source only the highest quality sustainable fabrics available.</p>
+          </div>
+          <div class="feature">
+            <h3>Transparent Pricing</h3>
+            <p>By operating exclusively online and removing traditional retail markups, we deliver uncompromising luxury directly to you.</p>
+          </div>
+        </div>
+      </div>
+      <div class="about-image">
+        <img src="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?auto=format&fit=crop&w=1200&q=80" alt="Inside the AuraWear atelier" loading="lazy">
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="footer-content">
+        <div class="footer-brand">
+          <h2>AuraWear.</h2>
+          <p>Redefining modern luxury through minimalist design.</p>
+        </div>
+        <div class="footer-links">
+          <div>
+            <h3>Shop</h3>
+            <ul>
+              <li><a href="#">New Arrivals</a></li>
+              <li><a href="#">Best Sellers</a></li>
+              <li><a href="#">Essentials</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Support</h3>
+            <ul>
+              <li><a href="#">FAQ</a></li>
+              <li><a href="#">Shipping</a></li>
+              <li><a href="/admin.html">Admin Panel</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 AuraWear. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
